@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>LFP 极低温电解液配制手册 v2.6 (实验室技术手册)</title>
+    <style>
+        body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 1000px; margin: 40px auto; padding: 20px; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 30px; border-left: 5px solid #3498db; padding-left: 10px; }
+        .recipe-card { border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; background-color: #f9f9f9; page-break-inside: avoid; }
+        .recipe-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; margin-bottom: 10px; }
+        .recipe-id { font-size: 1.2em; font-weight: bold; color: #e67e22; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; border: 1px solid #eee; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .sop-box { background-color: #fff9db; border: 1px solid #f5d76e; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        .warning { color: #c0392b; font-weight: bold; }
+        .footer { margin-top: 50px; font-size: 0.8em; text-align: center; color: #95a5a6; border-top: 1px solid #eee; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>LFP 极低温电解液配制手册 (v2.6 工业版)</h1>
+    <p><strong>Trias Scientific (SDQE 项目组)</strong> | 自动生成于: 2026-04-10</p>
+
+    <div class="sop-box">
+        <h3>🛡 实验室安全与环境守则</h3>
+        <ul>
+            <li><strong>环境控制</strong>: 露点 < -45°C (水分 < 10 ppm), 氧含量 < 1 ppm。</li>
+            <li><strong>防范挥发</strong>: 含有 MA/MF/EF 的组分严禁在密闭不严的容器内长期搅拌，防止成分比例失调。</li>
+            <li><strong>温控措施</strong>: 混合过程中必须维持内温 < 25°C，防止组分聚合或分解。</li>
+        </ul>
+    </div>
+
+    <h2>一、 核心优化配方 (TOP 30 选刊)</h2>
+
+    <div class="recipe-card">
+        <div class="recipe-header">
+            <span class="recipe-id">F11_EF_MA (传导巅峰型)</span>
+            <span>综合评分: 3.477</span>
+        </div>
+        <p><strong>描述</strong>: 双甲酸酯协同，超低粘度体系。适合测试 -40°C 极限倍率。</p>
+        <table>
+            <tr><th>组分</th><th>占比 (Vol%) / 浓度 (M)</th></tr>
+            <tr><td>EC (碳酸乙烯酯)</td><td>15.0%</td></tr>
+            <tr><td>EF (甲酸乙酯)</td><td>40.0%</td></tr>
+            <tr><td>MA (乙酸甲酯)</td><td>45.0%</td></tr>
+            <tr><td>LiFSI (双氟磺酰亚胺锂)</td><td>1.2 M</td></tr>
+            <tr><td>FEC / LiBOB (添加剂)</td><td>5.0% / 1.0%</td></tr>
+        </table>
+        <p class="warning">注意: 挥发性极高，配制后需立即密封。</p>
+    </div>
+
+    <div class="recipe-card">
+        <div class="recipe-header">
+            <span class="recipe-id">F02_MA_Ultra (工业标准型)</span>
+            <span>综合评分: 3.448</span>
+        </div>
+        <p><strong>描述</strong>: 目前 LFP 电池极低温标配，性能最稳健，适合大规模中试验证。</p>
+        <table>
+            <tr><th>组分</th><th>占比 (Vol%) / 浓度 (M)</th></tr>
+            <tr><td>EC (碳酸乙烯酯)</td><td>15.0%</td></tr>
+            <tr><td>DMC (碳酸二甲酯)</td><td>25.0%</td></tr>
+            <tr><td>MA (乙酸甲酯)</td><td>60.0%</td></tr>
+            <tr><td>LiPF6 (六氟磷酸锂)</td><td>1.0 M</td></tr>
+            <tr><td>LiDFP / DTD (添加剂)</td><td>0.5% / 1.0%</td></tr>
+        </table>
+        <p><strong>特性</strong>: 成本极低，MA 为国产大宗化学品，工艺兼容性好。</p>
+    </div>
+
+    <div class="recipe-card">
+        <div class="recipe-header">
+            <span class="recipe-id">F19_Safety_Phos (安全防御型)</span>
+            <span>综合评分: 3.467</span>
+        </div>
+        <p><strong>描述</strong>: 加入磷酸酯阻燃剂，适用于对安全等级有严苛要求的场景。</p>
+        <table>
+            <tr><th>组分</th><th>占比 (Vol%) / 浓度 (M)</th></tr>
+            <tr><td>EC / EMC / EA</td><td>20% / 30% / 30%</td></tr>
+            <tr><td>TMMP (阻燃剂)</td><td>20.0%</td></tr>
+            <tr><td>LiPF6</td><td>1.0 M</td></tr>
+            <tr><td>FEC</td><td>3.0%</td></tr>
+        </table>
+    </div>
+
+    <div class="recipe-card">
+        <div class="recipe-header">
+            <span class="recipe-id">F23_TFEC_MA_Elite (高能旗舰型)</span>
+            <span>综合评分: 3.429</span>
+        </div>
+        <p><strong>描述</strong>: 采用 TFEC 替代 FEC，界面成膜更加精密，寿命显著延长。</p>
+        <table>
+            <tr><th>组分</th><th>占比 (Vol%) / 浓度 (M)</th></tr>
+            <tr><td>EC / MA / DEC</td><td>10% / 55% / 35%</td></tr>
+            <tr><td>LiFSI</td><td>1.2 M</td></tr>
+            <tr><td>TFEC / DTD</td><td>2.0% / 1.0%</td></tr>
+        </table>
+    </div>
+
+    <h2>二、 工业标准配制工艺 (SOP)</h2>
+    <ol>
+        <li><strong>前期准备</strong>: 所有溶剂需经过分子筛脱水 48h 以上；手套箱露点稳定在 -45°C 以下。</li>
+        <li><strong>溶剂混配</strong>: 按比例将高熔点组分 (EC) 加温融化后投入循环搅拌罐，随后依次加入基础溶剂与极低温溶剂。</li>
+        <li><strong>固态盐溶解</strong>: 开启冰水循环机，将内温降至 10°C。分批次加入锂盐，每次间隔不少于 15 分钟，直至完全溶解。</li>
+        <li><strong>精准添加</strong>: 待内温回升至室温时，加入少量功能添加剂，微量补加溶剂进行体积定容。</li>
+        <li><strong>过滤包装</strong>: 使用氟树脂滤膜过滤，成品充氩密封，建议避光阴凉储存。</li>
+    </ol>
+
+    <div class="footer">
+        <p>© 2026 Trias Scientific (SDQE Project). 本报告由 v2.6 迁移学习引擎驱动生成，仅供内部实验室参考。</p>
+    </div>
+
+</body>
+</html>

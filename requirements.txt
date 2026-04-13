@@ -1,0 +1,8 @@
+numpy>=1.24.0
+scipy>=1.10.0
+# 可选依赖 (生产环境)
+# pennylane>=0.32.0         # 量子编程框架
+# pulser>=0.15.0            # 中性原子控制
+# tensorly>=0.8.0           # 张量计算
+# torch>=2.0.0              # PyTorch (NFTT 神经网络)
+# qutip>=4.7.0              # 量子工具集

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SDQE-NFTT LFP 低温电解质优化平台 — 神经频率张量诊断仪表板">
+    <title>NFTT Diagnostic Dashboard — LFP 低温优化平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航栏 -->
+        <nav class="top-nav" id="topNav">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="14" r="12" stroke="url(#brandGrad)" stroke-width="2.5" fill="none"/>
+                        <circle cx="14" cy="14" r="5" fill="url(#brandGrad)" opacity="0.8"/>
+                        <circle cx="14" cy="7" r="2" fill="#00f5d4"/>
+                        <circle cx="20" cy="17" r="2" fill="#7b61ff"/>
+                        <circle cx="8" cy="17" r="2" fill="#f72585"/>
+                        <defs>
+                            <linearGradient id="brandGrad" x1="0" y1="0" x2="28" y2="28">
+                                <stop offset="0%" stop-color="#00f5d4"/>
+                                <stop offset="50%" stop-color="#7b61ff"/>
+                                <stop offset="100%" stop-color="#f72585"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">SDQE-NFTT</span>
+                    <span class="brand-subtitle">LFP 低温电解质优化平台</span>
+                </div>
+            </div>
+            <div class="nav-controls">
+                <button class="nav-btn" id="btnLoadData" title="加载数据">
+                    <span class="btn-icon">📂</span>
+                    <span>加载数据</span>
+                </button>
+                <button class="nav-btn active" id="btnRunDemo" title="运行演示">
+                    <span class="btn-icon">⚡</span>
+                    <span>运行演示</span>
+                </button>
+                <div class="status-indicator" id="statusIndicator">
+                    <div class="status-dot"></div>
+                    <span>就绪</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- KPI 卡片网格 -->
+        <section class="kpi-grid" id="kpiGrid">
+            <div class="kpi-card" id="kpiSpeedup">
+                <div class="kpi-icon">🚀</div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="valSpeedup">—</div>
+                    <div class="kpi-label">计算提速比 vs DFT</div>
+                    <div class="kpi-target">目标: >100×</div>
+                </div>
+                <div class="kpi-progress">
+                    <div class="progress-bar" id="progSpeedup"></div>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpiAccuracy">
+                <div class="kpi-icon">🎯</div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="valAccuracy">—</div>
+                    <div class="kpi-label">ΔG 误差 (eV)</div>
+                    <div class="kpi-target">目标: < 0.05 eV</div>
+                </div>
+                <div class="kpi-progress">
+                    <div class="progress-bar" id="progAccuracy"></div>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpiQubits">
+                <div class="kpi-icon">⚛️</div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="valQubits">—</div>
+                    <div class="kpi-label">原子比特数</div>
+                    <div class="kpi-target">目标: 500+</div>
+                </div>
+                <div class="kpi-progress">
+                    <div class="progress-bar" id="progQubits"></div>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpiCompression">
+                <div class="kpi-icon">📦</div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="valCompression">—</div>
+                    <div class="kpi-label">NFTT 压缩比</div>
+                    <div class="kpi-target">目标: >95%</div>
+                </div>
+                <div class="kpi-progress">
+                    <div class="progress-bar" id="progCompression"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主面板区域 -->
+        <main class="main-content">
+            <!-- 左列 -->
+            <div class="panel-column left-column">
+                <!-- 能垒频率响应 -->
+                <div class="panel glass-panel" id="panelFrequency">
+                    <div class="panel-header">
+                        <h2>⚡ 低温阻抗频率响应</h2>
+                        <div class="panel-controls">
+                            <select id="freqTempSelect" class="control-select">
+                                <option value="233">-40°C</option>
+                                <option value="238">-35°C</option>
+                                <option value="243" selected>-30°C</option>
+                                <option value="248">-25°C</option>
+                                <option value="253">-20°C</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <canvas id="canvasFrequency" width="600" height="300"></canvas>
+                    </div>
+                </div>
+
+                <!-- Nyquist 阻抗图 -->
+                <div class="panel glass-panel" id="panelNyquist">
+                    <div class="panel-header">
+                        <h2>📊 Nyquist 阻抗谱</h2>
+                    </div>
+                    <div class="panel-body">
+                        <canvas id="canvasNyquist" width="600" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中列 -->
+            <div class="panel-column center-column">
+                <!-- 离子迁移路径能垒 -->
+                <div class="panel glass-panel tall-panel" id="panelBarrier">
+                    <div class="panel-header">
+                        <h2>🔋 Li⁺ 迁移路径能垒</h2>
+                    </div>
+                    <div class="panel-body">
+                        <canvas id="canvasBarrier" width="600" height="350"></canvas>
+                    </div>
+                    <div class="barrier-legend" id="barrierLegend"></div>
+                </div>
+
+                <!-- 量子演化轨迹 -->
+                <div class="panel glass-panel" id="panelEvolution">
+                    <div class="panel-header">
+                        <h2>🌊 Rydberg 量子演化</h2>
+                        <div class="panel-controls">
+                            <button class="pill-btn active" data-mode="adiabatic">绝热</button>
+                            <button class="pill-btn" data-mode="quench">淬火</button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <canvas id="canvasEvolution" width="600" height="280"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右列 -->
+            <div class="panel-column right-column">
+                <!-- TT 张量分解 -->
+                <div class="panel glass-panel" id="panelTT">
+                    <div class="panel-header">
+                        <h2>🧊 Tensor Train 压缩</h2>
+                    </div>
+                    <div class="panel-body">
+                        <canvas id="canvasTT" width="350" height="250"></canvas>
+                        <div class="tt-stats" id="ttStats"></div>
+                    </div>
+                </div>
+
+                <!-- 闭环反馈收敛 -->
+                <div class="panel glass-panel" id="panelFeedback">
+                    <div class="panel-header">
+                        <h2>🔄 闭环反馈收敛</h2>
+                    </div>
+                    <div class="panel-body">
+                        <canvas id="canvasFeedback" width="350" height="250"></canvas>
+                        <div class="feedback-stats" id="feedbackStats"></div>
+                    </div>
+                </div>
+
+                <!-- 系统日志 -->
+                <div class="panel glass-panel" id="panelLog">
+                    <div class="panel-header">
+                        <h2>📋 系统日志</h2>
+                        <button class="icon-btn" id="btnClearLog" title="清除">✕</button>
+                    </div>
+                    <div class="panel-body log-body">
+                        <div class="log-container" id="logContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部状态栏 -->
+        <footer class="status-bar" id="statusBar">
+            <div class="status-left">
+                <span class="status-item">Phase: <strong id="currentPhase">就绪</strong></span>
+                <span class="status-item">温度: <strong id="currentTemp">-30°C</strong></span>
+            </div>
+            <div class="status-center">
+                <div class="pipeline-progress" id="pipelineProgress">
+                    <div class="pipe-stage completed" data-stage="sdqe">SDQE</div>
+                    <div class="pipe-connector"></div>
+                    <div class="pipe-stage" data-stage="rydberg">Rydberg</div>
+                    <div class="pipe-connector"></div>
+                    <div class="pipe-stage" data-stage="nftt">NFTT</div>
+                </div>
+            </div>
+            <div class="status-right">
+                <span class="status-item" id="elapsedTime">耗时: 0.00s</span>
+                <span class="status-item">v1.0</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
